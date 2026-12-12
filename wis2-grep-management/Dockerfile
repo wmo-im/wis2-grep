@@ -32,6 +32,7 @@ ENV TZ="Etc/UTC" \
 COPY ./ /app
 
 RUN apt-get update -y && \
+    apt-get upgrade -y && \
     # install dependencies
     apt-get install -y ${DEBIAN_PACKAGES} && \
     python3 -m venv --system-site-packages /venv && \
