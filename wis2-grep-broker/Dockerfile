@@ -28,7 +28,10 @@ COPY ./docker/entrypoint.sh /docker-entrypoint.sh
 
 RUN chmod +x /docker-entrypoint.sh
 
-RUN chgrp -R 0 /mosquitto && \
+RUN apk update && \
+    apk upgrade --no-cache && \
+    rm -rf /var/cache/apk/* && \
+    chgrp -R 0 /mosquitto && \
     chmod -R g=u /mosquitto
 
 USER 1001
